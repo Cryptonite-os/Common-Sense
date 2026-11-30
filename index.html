@@ -4,8 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Common Sense | AI Study Assistant</title>
+<title>Common Sense</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
@@ -19,121 +18,120 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #080d18;
-  color: white;
-  min-height: 100vh;
+  background: #080b14;
+  color: #fff;
 }
 
 header {
-  padding: 22px 8%;
-  border-bottom: 1px solid #202b40;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 22px 7%;
+  border-bottom: 1px solid #20283a;
+  background: #0c1220;
 }
 
 .logo {
   font-size: 25px;
   font-weight: bold;
-  color: #55aaff;
+  color: #65aaff;
 }
 
-header span {
-  color: #aab6c8;
-  font-size: 12px;
+nav a {
+  color: #a9b5ca;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
 }
 
-main {
-  max-width: 850px;
-  margin: 55px auto;
-  padding: 20px;
+nav a:hover {
+  color: white;
 }
 
-h1 {
-  font-size: 40px;
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px 20px;
+}
+
+.hero {
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-size: 42px;
   margin-bottom: 12px;
 }
 
-.subtitle {
-  color: #9aa9bf;
-  margin-bottom: 35px;
+.hero h1 span {
+  color: #65aaff;
+}
+
+.hero p {
+  color: #98a7bd;
   line-height: 1.7;
 }
 
-.panel {
-  background: #111b2d;
-  border: 1px solid #263650;
-  border-radius: 15px;
-  padding: 25px;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #111a2b;
+  border: 1px solid #25344c;
+  border-radius: 16px;
+  padding: 24px;
   margin-bottom: 22px;
 }
 
-h2 {
-  font-size: 18px;
-  margin-bottom: 18px;
+.card h2 {
+  margin-bottom: 15px;
+  font-size: 19px;
 }
 
-.upload {
-  display: block;
-  border: 2px dashed #426b9e;
-  border-radius: 12px;
-  padding: 35px 15px;
-  text-align: center;
-  cursor: pointer;
-  background: #0c1525;
-}
-
-.upload:hover {
-  border-color: #55aaff;
-}
-
-.upload p {
-  color: #9aa9bf;
-  margin-top: 10px;
-  font-size: 13px;
-}
-
-input[type="file"] {
-  display: none;
-}
-
-#fileName {
-  color: #55aaff;
-  margin-top: 15px;
+.card p {
+  color: #9aaac0;
   font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  background: #080f1d;
+  border: 1px solid #344762;
+  border-radius: 9px;
+  padding: 14px;
+  color: white;
+  outline: none;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+input:focus, textarea:focus {
+  border-color: #65aaff;
 }
 
 textarea {
-  width: 100%;
-  min-height: 110px;
+  min-height: 100px;
   resize: vertical;
-  background: #0a1322;
-  color: white;
-  border: 1px solid #30435f;
-  border-radius: 9px;
-  padding: 15px;
-  font-size: 15px;
-  outline: none;
-}
-
-textarea:focus {
-  border-color: #55aaff;
 }
 
 button {
-  background: #2588ed;
+  background: #287fe0;
   color: white;
   border: none;
+  padding: 12px 18px;
   border-radius: 8px;
-  padding: 13px 22px;
-  margin-top: 15px;
+  margin-top: 13px;
   cursor: pointer;
-  font-size: 14px;
   font-weight: bold;
 }
 
 button:hover {
-  background: #1473d1;
+  background: #4598f5;
 }
 
 button:disabled {
@@ -141,24 +139,154 @@ button:disabled {
   cursor: not-allowed;
 }
 
-#status {
-  color: #aab6c8;
+.upload {
+  display: block;
+  border: 2px dashed #405c83;
+  padding: 28px;
+  text-align: center;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #a9c9ef;
+}
+
+.upload:hover {
+  border-color: #65aaff;
+}
+
+input[type=file] {
+  display: none;
+}
+
+.status {
   margin-top: 12px;
+  color: #8fa7c5;
   font-size: 13px;
 }
 
 #answer {
   white-space: pre-wrap;
   line-height: 1.7;
-  color: #dce7f5;
+  margin-top: 18px;
+  color: #d5e4f7;
+}
+
+#games {
+  display: none;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 15px;
   margin-top: 20px;
+}
+
+.game {
+  background: #0a1425;
+  border: 1px solid #2c4263;
+  padding: 22px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.game:hover {
+  transform: translateY(-4px);
+  border-color: #65aaff;
+}
+
+.game .emoji {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.game h3 {
+  margin-bottom: 8px;
+}
+
+.game p {
+  font-size: 13px;
+  margin: 0;
+}
+
+#gameArea {
+  display: none;
+  margin-top: 20px;
+  background: #091323;
+  border: 1px solid #2b4160;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+#gameArea button {
+  margin: 5px;
+}
+
+#gameArea h2 {
+  margin-bottom: 15px;
+}
+
+#gameArea p {
+  margin: 12px 0;
+}
+
+#snakeCanvas {
+  background: #020812;
+  border: 2px solid #344762;
+  max-width: 100%;
+}
+
+.ttt {
+  display: grid;
+  grid-template-columns: repeat(3, 75px);
+  justify-content: center;
+  gap: 5px;
+}
+
+.ttt button {
+  width: 75px;
+  height: 75px;
+  font-size: 25px;
+  margin: 0;
+}
+
+.memory {
+  display: grid;
+  grid-template-columns: repeat(4, 65px);
+  justify-content: center;
+  gap: 8px;
+}
+
+.memory button {
+  width: 65px;
+  height: 65px;
+  font-size: 22px;
+  margin: 0;
 }
 
 footer {
   text-align: center;
-  color: #718098;
-  padding: 30px;
-  font-size: 12px;
+  color: #65748b;
+  padding: 35px;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 18px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  nav a {
+    margin-left: 0;
+    margin-right: 12px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
 }
 </style>
 </head>
@@ -167,64 +295,112 @@ footer {
 
 <header>
   <div class="logo">Common Sense.</div>
-  <span>YOUR PERSONAL STUDY ASSISTANT</span>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#study">Study</a>
+    <a href="#access">Secret Code</a>
+  </nav>
 </header>
 
-<main>
+<main class="container" id="home">
 
-  <h1>Learn smarter.</h1>
-
-  <p class="subtitle">
-    Your documents. Your questions. Better understanding.
-    Upload your school materials and use Common Sense
-    to find information and understand your notes.
-  </p>
-
-  <section class="panel">
-
-    <h2>01. Upload your document</h2>
-
-    <label class="upload" for="fileInput">
-      <div style="font-size:35px;">📄</div>
-      <strong>Click to upload a file</strong>
-      <p>PDF, DOCX, TXT or MD</p>
-      <div id="fileName"></div>
-    </label>
-
-    <input
-      type="file"
-      id="fileInput"
-      accept=".pdf,.docx,.txt,.md"
-    >
-
-    <p id="status">No document uploaded yet.</p>
-
+  <section class="hero">
+    <h1>Welcome to <span>Common Sense.</span></h1>
+    <p>Your personal space to learn, explore, think and play.</p>
   </section>
 
-  <section class="panel">
+  <div class="grid" id="study">
 
-    <h2>02. Ask your question</h2>
+    <section class="card">
+      <h2>📚 Document Reader</h2>
+      <p>Upload your school notes and learning materials.</p>
 
-    <textarea
-      id="question"
-      placeholder="Ask something about your document..."
-    ></textarea>
+      <label class="upload" for="fileInput">
+        📄 Choose a document
+        <p>PDF, DOCX, TXT or MD</p>
+        <div id="fileName"></div>
+      </label>
 
-    <button id="askButton" onclick="askQuestion()" disabled>
-      Ask Common Sense →
-    </button>
+      <input type="file" id="fileInput"
+      accept=".pdf,.docx,.txt,.md">
 
-    <div id="answer"></div>
+      <div class="status" id="status">
+        No document uploaded.
+      </div>
+    </section>
 
+    <section class="card">
+      <h2>💡 Ask Common Sense</h2>
+      <p>Ask questions about the document you uploaded.</p>
+
+      <textarea id="question"
+      placeholder="What would you like to learn?"></textarea>
+
+      <button id="askButton" onclick="askQuestion()" disabled>
+        Ask Question →
+      </button>
+
+      <div id="answer"></div>
+    </section>
+
+  </div>
+
+  <section class="card" id="access">
+    <h2>🔐 Exclusive Access</h2>
+    <p>Have a secret access code? Enter it to unlock the Games Arcade.</p>
+
+    <input id="secretCode"
+    type="password"
+    placeholder="Enter your secret code">
+
+    <button onclick="unlockGames()">Unlock Access</button>
+
+    <div class="status" id="codeStatus"></div>
+  </section>
+
+  <section class="card" id="games">
+    <h2>🎮 Games Arcade</h2>
+    <p>Access granted! Choose a game and enjoy.</p>
+
+    <div class="game-grid">
+
+      <div class="game" onclick="startGame('snake')">
+        <div class="emoji">🐍</div>
+        <h3>Snake</h3>
+        <p>Eat, grow and beat your score.</p>
+      </div>
+
+      <div class="game" onclick="startGame('ttt')">
+        <div class="emoji">⭕</div>
+        <h3>Tic-Tac-Toe</h3>
+        <p>Challenge yourself to win.</p>
+      </div>
+
+      <div class="game" onclick="startGame('memory')">
+        <div class="emoji">🧠</div>
+        <h3>Memory Match</h3>
+        <p>Find matching pairs.</p>
+      </div>
+
+      <div class="game" onclick="startGame('rps')">
+        <div class="emoji">✊</div>
+        <h3>Rock Paper Scissors</h3>
+        <p>Play against the computer.</p>
+      </div>
+
+    </div>
+
+    <div id="gameArea"></div>
   </section>
 
 </main>
 
 <footer>
-  Common Sense — Making learning easier.
+  Common Sense © 2026 | Learn. Explore. Play.
 </footer>
 
 <script>
+// DOCUMENT READER
 
 pdfjsLib.GlobalWorkerOptions.workerSrc =
 "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -232,169 +408,415 @@ pdfjsLib.GlobalWorkerOptions.workerSrc =
 let documentText = "";
 
 const fileInput = document.getElementById("fileInput");
-const statusText = document.getElementById("status");
-const fileName = document.getElementById("fileName");
-const askButton = document.getElementById("askButton");
 
 fileInput.addEventListener("change", async function() {
 
   const file = this.files[0];
-
   if (!file) return;
 
   documentText = "";
-  askButton.disabled = true;
 
-  document.getElementById("answer").textContent = "";
-
-  fileName.textContent = file.name;
-  statusText.textContent = "Reading your document...";
+  document.getElementById("fileName").textContent = file.name;
+  document.getElementById("status").textContent = "Reading document...";
+  document.getElementById("askButton").disabled = true;
 
   try {
+    const ext = file.name.split(".").pop().toLowerCase();
 
-    const extension = file.name.split(".").pop().toLowerCase();
-
-    if (extension === "txt" || extension === "md") {
-
+    if (ext === "txt" || ext === "md") {
       documentText = await file.text();
-
     }
 
-    else if (extension === "pdf") {
-
-      const buffer = await file.arrayBuffer();
-
+    else if (ext === "pdf") {
       const pdf = await pdfjsLib.getDocument({
-        data: new Uint8Array(buffer)
+        data: new Uint8Array(await file.arrayBuffer())
       }).promise;
 
       for (let i = 1; i <= pdf.numPages; i++) {
-
         const page = await pdf.getPage(i);
-
         const content = await page.getTextContent();
-
-        documentText += content.items
-          .map(item => item.str)
-          .join(" ") + "\n";
-
+        documentText += content.items.map(x => x.str).join(" ") + "\n";
       }
-
     }
 
-    else if (extension === "docx") {
-
-      const buffer = await file.arrayBuffer();
-
+    else if (ext === "docx") {
       const result = await mammoth.extractRawText({
-        arrayBuffer: buffer
+        arrayBuffer: await file.arrayBuffer()
       });
-
       documentText = result.value;
-
     }
 
     else {
-
       throw new Error("Unsupported file type.");
-
     }
 
-    if (!documentText.trim()) {
-      throw new Error("No readable text found in this document.");
-    }
+    if (!documentText.trim()) throw new Error("No readable text found.");
 
-    statusText.textContent =
-      "✓ Document uploaded successfully! Ask your question.";
+    document.getElementById("status").textContent =
+      "✓ Document loaded successfully.";
 
-    askButton.disabled = false;
+    document.getElementById("askButton").disabled = false;
 
+  } catch(error) {
+    document.getElementById("status").textContent =
+      "Error: " + error.message;
   }
-
-  catch (error) {
-
-    statusText.textContent = "Error: " + error.message;
-
-  }
-
 });
-
 
 function askQuestion() {
 
-  const question = document.getElementById("question")
-    .value.trim();
+  const q = document.getElementById("question").value.trim();
+  const answer = document.getElementById("answer");
 
-  const answerBox = document.getElementById("answer");
+  if (!q || !documentText) return;
 
-  if (!documentText) {
-
-    answerBox.textContent = "Please upload a document first.";
-
-    return;
-
-  }
-
-  if (!question) {
-
-    answerBox.textContent = "Please enter a question.";
-
-    return;
-
-  }
-
-  const words = question.toLowerCase()
+  const words = q.toLowerCase()
     .replace(/[^\w\s]/g, "")
     .split(/\s+/)
-    .filter(word => word.length > 2);
+    .filter(w => w.length > 2);
 
-  const sentences = documentText
-    .replace(/\s+/g, " ")
-    .match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+  const sentences = documentText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
 
-  const ranked = sentences.map(sentence => {
+  const ranked = sentences.map(sentence => ({
+    sentence,
+    score: words.filter(word =>
+      sentence.toLowerCase().includes(word)
+    ).length
+  }));
 
-    const lower = sentence.toLowerCase();
+  ranked.sort((a,b) => b.score - a.score);
 
-    let score = 0;
+  const results = ranked.filter(x => x.score > 0).slice(0,5);
 
-    words.forEach(word => {
+  answer.textContent = results.length
+    ? results.map((x,i) => (i+1) + ". " + x.sentence.trim()).join("\n\n")
+    : "No matching passages found. Try another question.";
+}
 
-      if (lower.includes(word)) {
-        score++;
-      }
 
+// SECRET CODE
+
+function unlockGames() {
+
+  const code = document.getElementById("secretCode").value;
+  const status = document.getElementById("codeStatus");
+
+  if (code === "avidkisiafool") {
+
+    document.getElementById("games").style.display = "block";
+    status.textContent = "✓ Access granted! Games unlocked.";
+    status.style.color = "#61e6a0";
+
+    document.getElementById("games").scrollIntoView({
+      behavior: "smooth"
     });
 
-    return {
-      sentence,
-      score
-    };
+  } else {
 
-  });
-
-  ranked.sort((a, b) => b.score - a.score);
-
-  const results = ranked
-    .filter(item => item.score > 0)
-    .slice(0, 5);
-
-  if (results.length === 0) {
-
-    answerBox.textContent =
-      "I couldn't find a relevant passage. Try asking in a different way.";
-
-    return;
+    status.textContent = "Incorrect code. Try again.";
+    status.style.color = "#ff7777";
 
   }
+}
 
-  answerBox.textContent =
-    "Here are the most relevant passages from your document:\n\n" +
 
-    results.map((item, index) =>
-      (index + 1) + ". " + item.sentence.trim()
-    ).join("\n\n");
+// GAME SYSTEM
 
+const area = document.getElementById("gameArea");
+
+function startGame(game) {
+
+  area.style.display = "block";
+
+  if (game === "snake") snakeGame();
+  if (game === "ttt") ticTacToe();
+  if (game === "memory") memoryGame();
+  if (game === "rps") rpsGame();
+
+  area.scrollIntoView({behavior:"smooth"});
+}
+
+function closeGame() {
+  area.style.display = "none";
+  area.innerHTML = "";
+}
+
+
+// SNAKE
+
+function snakeGame() {
+
+  area.innerHTML = `
+    <h2>🐍 Snake</h2>
+    <p>Use your arrow keys to move.</p>
+    <canvas id="snakeCanvas" width="300" height="300"></canvas>
+    <p id="snakeScore">Score: 0</p>
+    <button onclick="snakeGame()">Restart</button>
+    <button onclick="closeGame()">Close</button>
+  `;
+
+  const canvas = document.getElementById("snakeCanvas");
+  const ctx = canvas.getContext("2d");
+
+  let snake = [{x:150,y:150}];
+  let food = {x:100,y:100};
+  let dx = 15, dy = 0;
+  let score = 0;
+  let running = true;
+
+  function draw() {
+
+    if (!running) return;
+
+    ctx.fillStyle = "#020812";
+    ctx.fillRect(0,0,300,300);
+
+    snake.forEach(part => {
+      ctx.fillStyle = "#55aaff";
+      ctx.fillRect(part.x,part.y,13,13);
+    });
+
+    ctx.fillStyle = "#ff6464";
+    ctx.fillRect(food.x,food.y,13,13);
+
+    let head = {
+      x: snake[0].x + dx,
+      y: snake[0].y + dy
+    };
+
+    if (head.x < 0 || head.x >= 300 ||
+        head.y < 0 || head.y >= 300 ||
+        snake.some(p => p.x === head.x && p.y === head.y)) {
+
+      running = false;
+      document.getElementById("snakeScore").textContent =
+        "Game over! Final score: " + score;
+      return;
+    }
+
+    snake.unshift(head);
+
+    if (head.x === food.x && head.y === food.y) {
+      score++;
+      food = {
+        x: Math.floor(Math.random()*20)*15,
+        y: Math.floor(Math.random()*20)*15
+      };
+    } else {
+      snake.pop();
+    }
+
+    document.getElementById("snakeScore").textContent =
+      "Score: " + score;
+
+    setTimeout(draw,120);
+  }
+
+  document.onkeydown = function(e) {
+    if (e.key === "ArrowUp" && dy === 0) {
+      dx=0; dy=-15;
+    }
+    if (e.key === "ArrowDown" && dy === 0) {
+      dx=0; dy=15;
+    }
+    if (e.key === "ArrowLeft" && dx === 0) {
+      dx=-15; dy=0;
+    }
+    if (e.key === "ArrowRight" && dx === 0) {
+      dx=15; dy=0;
+    }
+  };
+
+  draw();
+}
+
+
+// TIC TAC TOE
+
+function ticTacToe() {
+
+  area.innerHTML = `
+    <h2>⭕ Tic-Tac-Toe</h2>
+    <p id="tttStatus">Your turn: X</p>
+    <div class="ttt" id="tttBoard"></div>
+    <button onclick="ticTacToe()">Restart</button>
+    <button onclick="closeGame()">Close</button>
+  `;
+
+  let board = ["","","","","","","","",""];
+  let turn = "X";
+  let finished = false;
+
+  const wins = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  function render() {
+
+    const grid = document.getElementById("tttBoard");
+    grid.innerHTML = "";
+
+    board.forEach((value,i) => {
+      const btn = document.createElement("button");
+      btn.textContent = value;
+      btn.onclick = () => play(i);
+      grid.appendChild(btn);
+    });
+  }
+
+  function play(i) {
+
+    if (board[i] || finished) return;
+
+    board[i] = turn;
+
+    const won = wins.some(line =>
+      line.every(index => board[index] === turn)
+    );
+
+    if (won) {
+      document.getElementById("tttStatus").textContent =
+        turn + " wins!";
+      finished = true;
+    } else if (board.every(Boolean)) {
+      document.getElementById("tttStatus").textContent =
+        "It's a draw!";
+      finished = true;
+    } else {
+      turn = turn === "X" ? "O" : "X";
+      document.getElementById("tttStatus").textContent =
+        "Your turn: " + turn;
+    }
+
+    render();
+  }
+
+  render();
+}
+
+
+// MEMORY MATCH
+
+function memoryGame() {
+
+  area.innerHTML = `
+    <h2>🧠 Memory Match</h2>
+    <p>Find all matching pairs.</p>
+    <div class="memory" id="memoryBoard"></div>
+    <p id="memoryStatus">Find the pairs!</p>
+    <button onclick="memoryGame()">Restart</button>
+    <button onclick="closeGame()">Close</button>
+  `;
+
+  const emojis = ["🍎","🍎","🚀","🚀","🎮","🎮","⭐","⭐",
+                  "🐱","🐱","⚽","⚽","🔥","🔥","🌙","🌙"];
+
+  emojis.sort(() => Math.random() - 0.5);
+
+  let selected = [];
+  let matched = [];
+  let locked = false;
+
+  function render() {
+
+    const grid = document.getElementById("memoryBoard");
+    grid.innerHTML = "";
+
+    emojis.forEach((emoji,i) => {
+
+      const btn = document.createElement("button");
+
+      btn.textContent =
+        matched.includes(i) || selected.includes(i) ? emoji : "?";
+
+      btn.onclick = () => flip(i);
+
+      grid.appendChild(btn);
+    });
+  }
+
+  function flip(i) {
+
+    if (locked || matched.includes(i) || selected.includes(i)) return;
+
+    selected.push(i);
+    render();
+
+    if (selected.length === 2) {
+
+      locked = true;
+
+      if (emojis[selected[0]] === emojis[selected[1]]) {
+
+        matched.push(...selected);
+        selected = [];
+        locked = false;
+
+        document.getElementById("memoryStatus").textContent =
+          matched.length === 16 ? "You won! 🎉" : "Match found!";
+
+        render();
+
+      } else {
+
+        setTimeout(() => {
+          selected = [];
+          locked = false;
+          render();
+        },800);
+
+      }
+    }
+  }
+
+  render();
+}
+
+
+// ROCK PAPER SCISSORS
+
+function rpsGame() {
+
+  area.innerHTML = `
+    <h2>✊ Rock Paper Scissors</h2>
+    <p>Choose your move.</p>
+
+    <button onclick="playRPS('Rock')">✊ Rock</button>
+    <button onclick="playRPS('Paper')">✋ Paper</button>
+    <button onclick="playRPS('Scissors')">✌️ Scissors</button>
+
+    <p id="rpsResult">Waiting for your move...</p>
+
+    <button onclick="closeGame()">Close</button>
+  `;
+}
+
+function playRPS(player) {
+
+  const choices = ["Rock","Paper","Scissors"];
+
+  const computer = choices[Math.floor(Math.random()*3)];
+
+  let result;
+
+  if (player === computer) {
+    result = "It's a draw!";
+  } else if (
+    (player === "Rock" && computer === "Scissors") ||
+    (player === "Paper" && computer === "Rock") ||
+    (player === "Scissors" && computer === "Paper")
+  ) {
+    result = "You win! 🎉";
+  } else {
+    result = "Computer wins!";
+  }
+
+  document.getElementById("rpsResult").textContent =
+    "You: " + player +
+    " | Computer: " + computer +
+    " | " + result;
 }
 
 </script>
