@@ -331,7 +331,6 @@ footer {
 
     <section class="card">
       <h2>💡 Ask Common Sense</h2>
-      <p>Ask questions about the document you uploaded.</p>
 
       <textarea id="question"
       placeholder="What would you like to learn?"></textarea>
@@ -400,6 +399,7 @@ footer {
 </footer>
 
 <script>
+
 // DOCUMENT READER
 
 pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -462,6 +462,7 @@ fileInput.addEventListener("change", async function() {
       "Error: " + error.message;
   }
 });
+
 
 function askQuestion() {
 
